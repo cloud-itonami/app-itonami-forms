@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-forms
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamiforms.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-forms")
+  (:iri-base "https://itonami.cloud/ns/itonami-forms#")
+
+  (class :itonami-forms/FormDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-forms/DomainGovernedArtifact])
+    (:primary-key :itonami-forms/entityId)
+    (:required [:itonami-forms/entityId :itonami-forms/formSlug :itonami-forms/displayName :itonami-forms/resourceKind :itonami-forms/isActive])
+    (:invariant "Every WireEnvelope must carry :forms/form as its resourceKind and application/json as its contentType, matching the closed transit.core/offi")
+    (:meaning "governor"))
+
+  (class :itonami-forms/FormField
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-forms/DomainGovernedArtifact])
+    (:primary-key :itonami-forms/entityId)
+    (:required [:itonami-forms/entityId :itonami-forms/fieldName :itonami-forms/fieldType :itonami-forms/label :itonami-forms/isRequired :itonami-forms/sortOrder])
+    (:invariant "Validation must only run on rehydrated payloads; a projected payload with nil :forms/fields must never be reported as valid.")
+    (:meaning "validator"))
+
+  (class :itonami-forms/ValidationRule
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-forms/DomainGovernedArtifact])
+    (:primary-key :itonami-forms/entityId)
+    (:required [:itonami-forms/entityId :itonami-forms/ruleType :itonami-forms/ruleExpression :itonami-forms/errorMessage :itonami-forms/severity])
+    (:invariant "A FormDefinition's current SchemaVersion must match the latest SchemaVersion linked via formTracksSchemaVersion; any mismatch triggers a dri")
+    (:meaning "tracker"))
+
+  (class :itonami-forms/WireEnvelope
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-forms/DomainGovernedArtifact])
+    (:primary-key :itonami-forms/entityId)
+    (:required [:itonami-forms/entityId :itonami-forms/contentType :itonami-forms/resourceKind :itonami-forms/payloadSize :itonami-forms/submittedAt :itonami-forms/isRehydrated])
+    (:invariant "Every FormField marked isRequired must have a non-nil value in the corresponding FormResponse before the response is considered valid.")
+    (:meaning "validator"))
+
+  (class :itonami-forms/FormResponse
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-forms/DomainGovernedArtifact])
+    (:primary-key :itonami-forms/entityId)
+    (:required [:itonami-forms/entityId :itonami-forms/responsePayload :itonami-forms/isValid :itonami-forms/validationErrors :itonami-forms/submittedAt])
+    (:invariant "A WireEnvelope that has been rehydrated must produce a form map structurally equivalent to the original before serialization, verified by fo")
+    (:meaning "governor"))
+
+  (class :itonami-forms/SchemaVersion
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-forms/DomainGovernedArtifact])
+    (:primary-key :itonami-forms/entityId)
+    (:required [:itonami-forms/entityId :itonami-forms/versionNumber :itonami-forms/schemaEdn :itonami-forms/commitSha])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A versioned snapshot of the form schema, tracked via schema.edn and used to detect drift between wire payloads and current field definitions."))
+
+  (relation :itonami-forms/formContainsField
+    (:from :itonami-forms/FormDefinition)
+    (:to :itonami-forms/FormField)
+    (:foreign-key :itonami-forms/entityId))
+
+  (relation :itonami-forms/fieldHasValidation
+    (:from :itonami-forms/FormField)
+    (:to :itonami-forms/ValidationRule)
+    (:foreign-key :itonami-forms/entityId))
+
+  (relation :itonami-forms/formReceivesResponse
+    (:from :itonami-forms/FormDefinition)
+    (:to :itonami-forms/FormResponse)
+    (:foreign-key :itonami-forms/entityId))
+
+  (relation :itonami-forms/responseCarriesEnvelope
+    (:from :itonami-forms/FormResponse)
+    (:to :itonami-forms/WireEnvelope)
+    (:foreign-key :itonami-forms/entityId))
+
+  (relation :itonami-forms/formTracksSchemaVersion
+    (:from :itonami-forms/FormDefinition)
+    (:to :itonami-forms/SchemaVersion)
+    (:foreign-key :itonami-forms/entityId))
+
+  (action :itonami-forms/publish-form-definition
+    (:target :itonami-forms/FormDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isActive to true on a FormDefinition, making it available for submission through the wire envelope pipeline."))
+
+  (action :itonami-forms/add-validation-rule
+    (:target :itonami-forms/ValidationRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new ValidationRule linked to a FormField, enforcing constraints during rehydration by forms.validate."))
+
+  (action :itonami-forms/record-form-response
+    (:target :itonami-forms/FormResponse)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Captures a submitted response payload and its validation outcome, linking it to the originating FormDefinition."))
+
+  (action :itonami-forms/rehydrate-wire-envelope
+    (:target :itonami-forms/WireEnvelope)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a WireEnvelope as rehydrated, converting the projected JSON payload back into a form map with keyword keys and :forms/fields intact."))
+
+  (action :itonami-forms/snapshot-schema-version
+    (:target :itonami-forms/SchemaVersion)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the current schema.edn content and commit SHA as a new SchemaVersion linked to the active FormDefinition."))
+
+)

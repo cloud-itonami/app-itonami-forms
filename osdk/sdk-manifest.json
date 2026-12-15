@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-forms-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiForms",
+  "ontologySha256": "3493523c160c918f897737bbc86e89c9189f3aeab86f650f4e6c4c31234e2780",
+  "ontologyMetadataSha256": "8677b1e39d199de7971ab64d6928b99bf8e01b036087898818e5b42cba3605dd",
+  "sdkTreeSha256": "0314abb1972b5e001d1aebf0b6d2c88cc1f6e81a37e78a8a5837c2da012d8b08",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "73875375105298eede131105ce1b556da6ea8d85f777e02e3c6bae8e85e7fc60"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "848e2a8eb804b4a1f72dc7b453ccf01d6a93310ee7c6bb182f823e77b410aefc"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7081a1625ea7445d0eba22239ae47a5a3a73aebe68e0f0fd2e9132f32736d3af"
+    },
+    {
+      "path": "sdk/ontology/actions/addValidationRule.ts",
+      "sha256": "f91d7819f33309cc052aa8387ef13b73b8c2ee725ec6f288bbccc2c41aa074df"
+    },
+    {
+      "path": "sdk/ontology/actions/publishFormDefinition.ts",
+      "sha256": "dc9588b36b1f0c322ec9048e0710a13960943eeade43fbf884ddfe6d9bb28d3a"
+    },
+    {
+      "path": "sdk/ontology/actions/recordFormResponse.ts",
+      "sha256": "0f35d28d1bfdad26614a11913a6384cdc1a91da4082b8980ec92ace1ac97f495"
+    },
+    {
+      "path": "sdk/ontology/actions/rehydrateWireEnvelope.ts",
+      "sha256": "4871f1a8beec7090b140dc344cce5ae3307a73b44d580065d1d4302208a366e8"
+    },
+    {
+      "path": "sdk/ontology/actions/snapshotSchemaVersion.ts",
+      "sha256": "f151a0e9a6822127976c1157de6c0a4f5f4b5ddc2d623914e761e53a09133caa"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ed2c99363c659be14b041d2d6830321f7ed3f637aa7d3206345ae78dcd5a3553"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "384b7536679084dbdb4f4cdeea02b59be940f1f829138205bb54cd32b0880179"
+    },
+    {
+      "path": "sdk/ontology/objects/FormDefinition.ts",
+      "sha256": "f5591eae99ed756b65b98e56ff30d21ea988b34572315f226721c93f6d1ec6a5"
+    },
+    {
+      "path": "sdk/ontology/objects/FormField.ts",
+      "sha256": "2d81b23bce7a775619043ea421017aa473ee258a6c2ad17fed0cb3a16dddbbff"
+    },
+    {
+      "path": "sdk/ontology/objects/FormResponse.ts",
+      "sha256": "806bd470f982f0c5cb91258d68334312ba71838ebf2ff228738eccd235772bb8"
+    },
+    {
+      "path": "sdk/ontology/objects/SchemaVersion.ts",
+      "sha256": "47f2e717727c215664a7b35d3ad74ead0219550cdc38b3fc1a13428932ad0566"
+    },
+    {
+      "path": "sdk/ontology/objects/ValidationRule.ts",
+      "sha256": "f848c5256a934ca82b5b95ebbe5d8cb7f1e696a7a31ce15506b0ef7b68b88b87"
+    },
+    {
+      "path": "sdk/ontology/objects/WireEnvelope.ts",
+      "sha256": "aad6a300cd6dcc98b0caab8520b9afa0e5c28c440db21be5edb5916d3c3801ef"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
