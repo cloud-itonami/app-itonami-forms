@@ -2,8 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FormField } from './FormField.js';
-import type { FormResponse } from './FormResponse.js';
 import type { SchemaVersion } from './SchemaVersion.js';
+import type { FormResponse } from './FormResponse.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,37 +21,42 @@ import type {
 
 export namespace FormDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'formSlug'
+    | 'formName'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resourceKind'
+    | 'schemaVersionId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly fields: FormField.ObjectSet;
-    readonly responses: FormResponse.ObjectSet;
-    readonly schemaVersions: SchemaVersion.ObjectSet;
+    readonly pinnedVersions: SchemaVersion.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly targetForm: $SingleLinkAccessor<FormResponse>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DisplayName'
+     *   display name: 'CreatedAt'
      */
-    readonly displayName: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -71,9 +78,9 @@ export namespace FormDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'FormSlug'
+     *   display name: 'FormName'
      */
-    readonly formSlug: $PropType['string'] | undefined;
+    readonly formName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +90,33 @@ export namespace FormDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsPublished'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ResourceKind'
      */
     readonly resourceKind: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemaVersionId'
+     */
+    readonly schemaVersionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +159,7 @@ export interface FormDefinition extends $ObjectTypeDefinition {
     strictProps: FormDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FormDefinition';
-    description: 'A Kotoba form artifact containing field declarations, layout metadata, and the :forms/form resource kind used by the shared office envelope.';
+    description: 'A versioned Kotoba S-form definition that describes the structure and intent of a form artifact.';
     displayName: 'Form Definition';
     icon: {
       type: 'blueprint';
@@ -143,15 +168,17 @@ export interface FormDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       fields: $ObjectMetadata.Link<FormField, true>;
-      responses: $ObjectMetadata.Link<FormResponse, true>;
-      schemaVersions: $ObjectMetadata.Link<SchemaVersion, true>;
+      pinnedVersions: $ObjectMetadata.Link<SchemaVersion, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      targetForm: $ObjectMetadata.Link<FormResponse, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,15 +187,15 @@ export interface FormDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DisplayName'
+       *   display name: 'CreatedAt'
        */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +217,9 @@ export interface FormDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FormSlug'
+       *   display name: 'FormName'
        */
-      formSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      formName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,15 +229,33 @@ export interface FormDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsPublished'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ResourceKind'
        */
       resourceKind: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemaVersionId'
+       */
+      schemaVersionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

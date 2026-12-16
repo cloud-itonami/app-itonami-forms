@@ -14,6 +14,8 @@ export {
   FormDefinition,
   FormField,
   FormResponse,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SchemaVersion,
   ValidationRule,
   WireEnvelope,

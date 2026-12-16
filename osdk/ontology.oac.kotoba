@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-forms")
   (:iri-base "https://itonami.cloud/ns/itonami-forms#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-forms/FormDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-forms/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-forms/entityId)
-    (:required [:itonami-forms/entityId :itonami-forms/formSlug :itonami-forms/displayName :itonami-forms/resourceKind :itonami-forms/isActive])
-    (:invariant "Every WireEnvelope must carry :forms/form as its resourceKind and application/json as its contentType, matching the closed transit.core/offi")
-    (:meaning "governor"))
+    (:required [:itonami-forms/entityId :itonami-forms/formName :itonami-forms/resourceKind :itonami-forms/schemaVersionId :itonami-forms/isPublished])
+    (:invariant "A FormDefinition must have at least one FormField before it can be published.")
+    (:meaning "Aggregate root governing FormField and ValidationRule lifecycle"))
 
   (class :itonami-forms/FormField
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-forms/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-forms/entityId)
-    (:required [:itonami-forms/entityId :itonami-forms/fieldName :itonami-forms/fieldType :itonami-forms/label :itonami-forms/isRequired :itonami-forms/sortOrder])
-    (:invariant "Validation must only run on rehydrated payloads; a projected payload with nil :forms/fields must never be reported as valid.")
-    (:meaning "validator"))
+    (:required [:itonami-forms/entityId :itonami-forms/fieldName :itonami-forms/fieldLabel :itonami-forms/fieldType :itonami-forms/isRequired :itonami-forms/sortOrder])
+    (:invariant "Once a SchemaVersion is marked isCurrent=false, no new FormDefinition may pin to it.")
+    (:meaning "Immutable version boundary preventing schema drift"))
 
   (class :itonami-forms/ValidationRule
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-forms/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-forms/entityId)
-    (:required [:itonami-forms/entityId :itonami-forms/ruleType :itonami-forms/ruleExpression :itonami-forms/errorMessage :itonami-forms/severity])
-    (:invariant "A FormDefinition's current SchemaVersion must match the latest SchemaVersion linked via formTracksSchemaVersion; any mismatch triggers a dri")
-    (:meaning "tracker"))
-
-  (class :itonami-forms/WireEnvelope
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-forms/DomainGovernedArtifact])
-    (:primary-key :itonami-forms/entityId)
-    (:required [:itonami-forms/entityId :itonami-forms/contentType :itonami-forms/resourceKind :itonami-forms/payloadSize :itonami-forms/submittedAt :itonami-forms/isRehydrated])
-    (:invariant "Every FormField marked isRequired must have a non-nil value in the corresponding FormResponse before the response is considered valid.")
-    (:meaning "validator"))
+    (:required [:itonami-forms/entityId :itonami-forms/ruleType :itonami-forms/ruleExpression :itonami-forms/isActive])
+    (:invariant "A WireEnvelope with egressPermitted=false must not leave the domain boundary.")
+    (:meaning "Sealed transport boundary for transit serialization"))
 
   (class :itonami-forms/FormResponse
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-forms/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-forms/entityId)
-    (:required [:itonami-forms/entityId :itonami-forms/responsePayload :itonami-forms/isValid :itonami-forms/validationErrors :itonami-forms/submittedAt])
-    (:invariant "A WireEnvelope that has been rehydrated must produce a form map structurally equivalent to the original before serialization, verified by fo")
-    (:meaning "governor"))
+    (:required [:itonami-forms/entityId :itonami-forms/respondentId :itonami-forms/payloadJson :itonami-forms/isRehydrated :itonami-forms/submittedAt :itonami-forms/validationPassed])
+    (:invariant "A ValidationRule with isActive=true must carry a non-empty validationDigest.")
+    (:meaning "Cryptographic binding between rule digest and execution mode"))
 
   (class :itonami-forms/SchemaVersion
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-forms/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-forms/entityId)
-    (:required [:itonami-forms/entityId :itonami-forms/versionNumber :itonami-forms/schemaEdn :itonami-forms/commitSha])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A versioned snapshot of the form schema, tracked via schema.edn and used to detect drift between wire payloads and current field definitions."))
+    (:required [:itonami-forms/entityId :itonami-forms/versionLabel :itonami-forms/schemaDigest :itonami-forms/fieldCount :itonami-forms/snapshotAt :itonami-forms/isCurrent])
+    (:invariant "A FormResponse with isRehydrated=false must not be evaluated by validation rules.")
+    (:meaning "Mandatory rehydration gate before validation"))
 
-  (relation :itonami-forms/formContainsField
+  (class :itonami-forms/WireEnvelope
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-forms/entityId)
+    (:required [:itonami-forms/entityId :itonami-forms/envelopeKind :itonami-forms/contentType :itonami-forms/resourceKind :itonami-forms/transitSha :itonami-forms/sealedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Kotoba office envelope wrapping a form payload for transit, using application/json and :forms/form resource kind."))
+
+  (relation :itonami-forms/formDefinitionHasFields
     (:from :itonami-forms/FormDefinition)
     (:to :itonami-forms/FormField)
     (:foreign-key :itonami-forms/entityId))
 
-  (relation :itonami-forms/fieldHasValidation
+  (relation :itonami-forms/formFieldCarriesRules
     (:from :itonami-forms/FormField)
     (:to :itonami-forms/ValidationRule)
     (:foreign-key :itonami-forms/entityId))
 
-  (relation :itonami-forms/formReceivesResponse
-    (:from :itonami-forms/FormDefinition)
-    (:to :itonami-forms/FormResponse)
-    (:foreign-key :itonami-forms/entityId))
-
-  (relation :itonami-forms/responseCarriesEnvelope
-    (:from :itonami-forms/FormResponse)
-    (:to :itonami-forms/WireEnvelope)
-    (:foreign-key :itonami-forms/entityId))
-
-  (relation :itonami-forms/formTracksSchemaVersion
+  (relation :itonami-forms/formDefinitionPinnedToVersion
     (:from :itonami-forms/FormDefinition)
     (:to :itonami-forms/SchemaVersion)
     (:foreign-key :itonami-forms/entityId))
+
+  (relation :itonami-forms/formResponseSubmittedAgainst
+    (:from :itonami-forms/FormResponse)
+    (:to :itonami-forms/FormDefinition)
+    (:foreign-key :itonami-forms/entityId))
+
+  (relation :itonami-forms/wireEnvelopeCarriesResponse
+    (:from :itonami-forms/WireEnvelope)
+    (:to :itonami-forms/FormResponse)
+    (:foreign-key :itonami-forms/entityId))
+
+  (cross-relation :itonami-forms/itonamiFormsToRepositoryAnchor
+    (:from :itonami-forms/FormDefinition)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-forms/repositoryAnchorId))
+
+  (cross-relation :itonami-forms/itonamiFormsToCanonicalParent
+    (:from :itonami-forms/FormDefinition)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-forms/canonicalTargetId))
 
   (action :itonami-forms/publish-form-definition
     (:target :itonami-forms/FormDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isActive to true on a FormDefinition, making it available for submission through the wire envelope pipeline."))
+    (:meaning "Marks a FormDefinition as published, making it available for response capture on the wire."))
 
   (action :itonami-forms/add-validation-rule
     (:target :itonami-forms/ValidationRule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new ValidationRule linked to a FormField, enforcing constraints during rehydration by forms.validate."))
+    (:meaning "Creates a new ValidationRule and links it to a FormField for enforcement."))
 
   (action :itonami-forms/record-form-response
     (:target :itonami-forms/FormResponse)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Captures a submitted response payload and its validation outcome, linking it to the originating FormDefinition."))
-
-  (action :itonami-forms/rehydrate-wire-envelope
-    (:target :itonami-forms/WireEnvelope)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a WireEnvelope as rehydrated, converting the projected JSON payload back into a form map with keyword keys and :forms/fields intact."))
+    (:meaning "Captures a respondent submission as a FormResponse linked to the target FormDefinition."))
 
   (action :itonami-forms/snapshot-schema-version
     (:target :itonami-forms/SchemaVersion)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records the current schema.edn content and commit SHA as a new SchemaVersion linked to the active FormDefinition."))
+    (:meaning "Freezes the current FormDefinition field set into an immutable SchemaVersion snapshot."))
+
+  (action :itonami-forms/rehydrate-wire-envelope
+    (:target :itonami-forms/WireEnvelope)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Rehydrates a sealed WireEnvelope payload from transit wire form back into structured form data."))
 
 )

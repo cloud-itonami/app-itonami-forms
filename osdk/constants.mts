@@ -2,9 +2,31 @@ export const REPO_FULL_NAME = "cloud-itonami/app-itonami-forms" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-forms-v1" as const;
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.itonamiforms" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiForms" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Itonami Form Registry" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for Kotoba form definitions, field schemas, validation rules, and wire-envelope submissions managed by the itonami-forms CLJC library." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Itonami Forms Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for Kotoba S-form wire envelopes, form definitions, field schemas, validation rules, and response capture in the cloud-itonami forms pipeline." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "itonamiFormsToRepositoryAnchor",
+    "fromObject": "FormDefinition",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "itonamiFormsToCanonicalParent",
+    "fromObject": "FormDefinition",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 1 as const;
 export const SDK_PACKAGE_NAME = "@itonami/itonami-forms-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -20,9 +42,9 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "FormDefinition": "entityId",
   "FormField": "entityId",
   "ValidationRule": "entityId",
-  "WireEnvelope": "entityId",
   "FormResponse": "entityId",
-  "SchemaVersion": "entityId"
+  "SchemaVersion": "entityId",
+  "WireEnvelope": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "publish-form-definition": {
@@ -37,12 +59,12 @@ export const ACTION_BINDINGS = {
     "objectType": "FormResponse",
     "primaryKey": "entityId"
   },
-  "rehydrate-wire-envelope": {
-    "objectType": "WireEnvelope",
-    "primaryKey": "entityId"
-  },
   "snapshot-schema-version": {
     "objectType": "SchemaVersion",
+    "primaryKey": "entityId"
+  },
+  "rehydrate-wire-envelope": {
+    "objectType": "WireEnvelope",
     "primaryKey": "entityId"
   }
 } as const;

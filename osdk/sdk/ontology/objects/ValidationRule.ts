@@ -17,23 +17,31 @@ import type {
 
 export namespace ValidationRule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'errorMessage'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'ruleExpression'
     | 'ruleType'
-    | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentField: $SingleLinkAccessor<FormField>;
+    readonly governedField: $SingleLinkAccessor<FormField>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +63,6 @@ export namespace ValidationRule {
     /**
      *   property status: active
      *
-     *   display name: 'ErrorMessage'
-     */
-    readonly errorMessage: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,6 +75,24 @@ export namespace ValidationRule {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RuleExpression'
      */
     readonly ruleExpression: $PropType['string'] | undefined;
@@ -82,12 +102,6 @@ export namespace ValidationRule {
      *   display name: 'RuleType'
      */
     readonly ruleType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Severity'
-     */
-    readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface ValidationRule extends $ObjectTypeDefinition {
     strictProps: ValidationRule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ValidationRule';
-    description: 'A constraint applied to a form field during rehydration, checked by forms.validate after the payload is rehydrated from wire JSON.';
+    description: 'A constraint rule attached to a FormField, enforcing data quality at admission time.';
     displayName: 'Validation Rule';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface ValidationRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentField: $ObjectMetadata.Link<FormField, false>;
+      governedField: $ObjectMetadata.Link<FormField, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +192,6 @@ export interface ValidationRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ErrorMessage'
-       */
-      errorMessage: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,6 +204,24 @@ export interface ValidationRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RuleExpression'
        */
       ruleExpression: $PropertyDef<'string', 'nullable', 'single'>;
@@ -199,12 +231,6 @@ export interface ValidationRule extends $ObjectTypeDefinition {
        *   display name: 'RuleType'
        */
       ruleType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Severity'
-       */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
