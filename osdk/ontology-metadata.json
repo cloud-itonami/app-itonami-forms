@@ -2,7 +2,7 @@
   "actionTypes": {
     "add-validation-rule": {
       "apiName": "add-validation-rule",
-      "description": "Creates a new ValidationRule linked to a FormField, enforcing constraints during rehydration by forms.validate.",
+      "description": "Creates a new ValidationRule and links it to a FormField for enforcement.",
       "displayName": "Add Validation Rule",
       "operations": [
         {
@@ -11,179 +11,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "errorMessage": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ErrorMessage",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "ruleExpression": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuleExpression",
-          "required": true,
-          "typeClasses": []
-        },
-        "ruleType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuleType",
-          "required": true,
-          "typeClasses": []
-        },
-        "severity": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Severity",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.add-validation-rule",
-      "status": "ACTIVE"
-    },
-    "publish-form-definition": {
-      "apiName": "publish-form-definition",
-      "description": "Sets isActive to true on a FormDefinition, making it available for submission through the wire envelope pipeline.",
-      "displayName": "Publish Form Definition",
-      "operations": [
-        {
-          "objectTypeApiName": "FormDefinition",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -231,15 +73,6 @@
               }
             }
           }
-        },
-        "formSlug": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FormSlug",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -282,15 +115,42 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "resourceKind": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResourceKind",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ruleExpression": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleExpression",
+          "required": true,
+          "typeClasses": []
+        },
+        "ruleType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleType",
           "required": true,
           "typeClasses": []
         },
@@ -313,20 +173,29 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.publish-form-definition",
+      "rid": "ri.action.add-validation-rule",
       "status": "ACTIVE"
     },
-    "record-form-response": {
-      "apiName": "record-form-response",
-      "description": "Captures a submitted response payload and its validation outcome, linking it to the originating FormDefinition.",
-      "displayName": "Record Form Response",
+    "publish-form-definition": {
+      "apiName": "publish-form-definition",
+      "description": "Marks a FormDefinition as published, making it available for response capture on the wire.",
+      "displayName": "Publish Form Definition",
       "operations": [
         {
-          "objectTypeApiName": "FormResponse",
+          "objectTypeApiName": "FormDefinition",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -381,6 +250,15 @@
             }
           }
         },
+        "formName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FormName",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -416,31 +294,49 @@
             }
           }
         },
-        "isValid": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsValid",
-          "required": true,
+          "displayName": "IsPublished",
+          "required": false,
           "typeClasses": []
         },
-        "responsePayload": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResponsePayload",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resourceKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResourceKind",
           "required": true,
           "typeClasses": []
         },
-        "submittedAt": {
+        "schemaVersionId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SubmittedAt",
-          "required": false,
+          "displayName": "SchemaVersionId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -460,38 +356,29 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "validationErrors": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationErrors",
-          "required": true,
-          "typeClasses": []
         }
       },
-      "rid": "ri.action.record-form-response",
+      "rid": "ri.action.publish-form-definition",
       "status": "ACTIVE"
     },
-    "rehydrate-wire-envelope": {
-      "apiName": "rehydrate-wire-envelope",
-      "description": "Marks a WireEnvelope as rehydrated, converting the projected JSON payload back into a form map with keyword keys and :forms/fields intact.",
-      "displayName": "Rehydrate Wire Envelope",
+    "record-form-response": {
+      "apiName": "record-form-response",
+      "description": "Captures a respondent submission as a FormResponse linked to the target FormDefinition.",
+      "displayName": "Record Form Response",
       "operations": [
         {
-          "objectTypeApiName": "WireEnvelope",
+          "objectTypeApiName": "FormResponse",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "contentType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentType",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -589,24 +476,42 @@
           },
           "description": "",
           "displayName": "IsRehydrated",
-          "required": false,
-          "typeClasses": []
-        },
-        "payloadSize": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PayloadSize",
           "required": true,
           "typeClasses": []
         },
-        "resourceKind": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResourceKind",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "payloadJson": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PayloadJson",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "respondentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RespondentId",
           "required": true,
           "typeClasses": []
         },
@@ -636,28 +541,46 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "validationPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ValidationPassed",
+          "required": false,
+          "typeClasses": []
         }
       },
-      "rid": "ri.action.rehydrate-wire-envelope",
+      "rid": "ri.action.record-form-response",
       "status": "ACTIVE"
     },
-    "snapshot-schema-version": {
-      "apiName": "snapshot-schema-version",
-      "description": "Records the current schema.edn content and commit SHA as a new SchemaVersion linked to the active FormDefinition.",
-      "displayName": "Snapshot Schema Version",
+    "rehydrate-wire-envelope": {
+      "apiName": "rehydrate-wire-envelope",
+      "description": "Rehydrates a sealed WireEnvelope payload from transit wire form back into structured form data.",
+      "displayName": "Rehydrate Wire Envelope",
       "operations": [
         {
-          "objectTypeApiName": "SchemaVersion",
+          "objectTypeApiName": "WireEnvelope",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "commitSha": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CommitSha",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentType",
           "required": true,
           "typeClasses": []
         },
@@ -685,6 +608,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "envelopeKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EnvelopeKind",
           "required": true,
           "typeClasses": []
         },
@@ -750,13 +682,234 @@
             }
           }
         },
-        "schemaEdn": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SchemaEdn",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resourceKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResourceKind",
           "required": true,
+          "typeClasses": []
+        },
+        "sealedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SealedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "transitSha": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TransitSha",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.rehydrate-wire-envelope",
+      "status": "ACTIVE"
+    },
+    "snapshot-schema-version": {
+      "apiName": "snapshot-schema-version",
+      "description": "Freezes the current FormDefinition field set into an immutable SchemaVersion snapshot.",
+      "displayName": "Snapshot Schema Version",
+      "operations": [
+        {
+          "objectTypeApiName": "SchemaVersion",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "fieldCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FieldCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isCurrent": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCurrent",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemaDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemaDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "snapshotAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SnapshotAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -777,12 +930,12 @@
           "required": true,
           "typeClasses": []
         },
-        "versionNumber": {
+        "versionLabel": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "VersionNumber",
+          "displayName": "VersionLabel",
           "required": true,
           "typeClasses": []
         }
@@ -793,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-forms under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "FormDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -915,24 +1060,43 @@
           "apiName": "fields",
           "cardinality": "MANY",
           "displayName": "fields",
-          "linkTypeRid": "ri.FormDefinition.form-contains-field.FormField",
+          "linkTypeRid": "ri.FormDefinition.form-definition-has-fields.FormField",
           "objectTypeApiName": "FormField",
           "status": "ACTIVE"
         },
         {
-          "apiName": "responses",
+          "apiName": "pinnedVersions",
           "cardinality": "MANY",
-          "displayName": "responses",
-          "linkTypeRid": "ri.FormDefinition.form-receives-response.FormResponse",
+          "displayName": "pinnedVersions",
+          "linkTypeRid": "ri.FormDefinition.form-definition-pinned-to-version.SchemaVersion",
+          "objectTypeApiName": "SchemaVersion",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "targetForm",
+          "cardinality": "ONE",
+          "displayName": "targetForm",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FormResponse.form-response-submitted-against.FormDefinition",
           "objectTypeApiName": "FormResponse",
           "status": "ACTIVE"
         },
         {
-          "apiName": "schemaVersions",
-          "cardinality": "MANY",
-          "displayName": "schemaVersions",
-          "linkTypeRid": "ri.FormDefinition.form-tracks-schema-version.SchemaVersion",
-          "objectTypeApiName": "SchemaVersion",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-forms-to-repository-anchor.FormDefinition",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-forms-to-canonical-parent.FormDefinition",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -940,7 +1104,7 @@
         "aliases": [],
         "apiName": "FormDefinition",
         "datasources": [],
-        "description": "A Kotoba form artifact containing field declarations, layout metadata, and the :forms/form resource kind used by the shared office envelope.",
+        "description": "A versioned Kotoba S-form definition that describes the structure and intent of a form artifact.",
         "displayName": "Form Definition",
         "icon": {
           "color": "#2D72D2",
@@ -950,24 +1114,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.FormDefinition.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FormDefinition.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "displayName": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DisplayName",
-            "rid": "ri.FormDefinition.displayName",
+            "displayName": "CreatedAt",
+            "rid": "ri.FormDefinition.createdAt",
             "status": {
               "type": "active"
             },
@@ -1010,12 +1174,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "formSlug": {
+          "formName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FormSlug",
-            "rid": "ri.FormDefinition.formSlug",
+            "displayName": "FormName",
+            "rid": "ri.FormDefinition.formName",
             "status": {
               "type": "active"
             },
@@ -1034,12 +1198,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.FormDefinition.isActive",
+            "displayName": "IsPublished",
+            "rid": "ri.FormDefinition.isPublished",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FormDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FormDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1052,6 +1240,18 @@
             },
             "displayName": "ResourceKind",
             "rid": "ri.FormDefinition.resourceKind",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemaVersionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemaVersionId",
+            "rid": "ri.FormDefinition.schemaVersionId",
             "status": {
               "type": "active"
             },
@@ -1092,7 +1292,7 @@
     "FormField": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1105,7 +1305,7 @@
           "cardinality": "ONE",
           "displayName": "parentForm",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FormDefinition.form-contains-field.FormField",
+          "linkTypeRid": "ri.FormDefinition.form-definition-has-fields.FormField",
           "objectTypeApiName": "FormDefinition",
           "status": "ACTIVE"
         },
@@ -1113,7 +1313,7 @@
           "apiName": "rules",
           "cardinality": "MANY",
           "displayName": "rules",
-          "linkTypeRid": "ri.FormField.field-has-validation.ValidationRule",
+          "linkTypeRid": "ri.FormField.form-field-carries-rules.ValidationRule",
           "objectTypeApiName": "ValidationRule",
           "status": "ACTIVE"
         }
@@ -1122,7 +1322,7 @@
         "aliases": [],
         "apiName": "FormField",
         "datasources": [],
-        "description": "A single field declaration within a form definition, carrying type, label, and validation constraints read by forms.validate.",
+        "description": "A single field within a FormDefinition, carrying type, label, and validation constraints.",
         "displayName": "Form Field",
         "icon": {
           "color": "#2D72D2",
@@ -1132,6 +1332,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FormField.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1174,6 +1386,18 @@
             },
             "displayName": "ExecutionMode",
             "rid": "ri.FormField.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fieldLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FieldLabel",
+            "rid": "ri.FormField.fieldLabel",
             "status": {
               "type": "active"
             },
@@ -1228,12 +1452,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "label": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Label",
-            "rid": "ri.FormField.label",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FormField.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FormField.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1286,7 +1522,7 @@
     "FormResponse": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1295,19 +1531,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceForm",
-          "cardinality": "ONE",
-          "displayName": "sourceForm",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FormDefinition.form-receives-response.FormResponse",
+          "apiName": "responses",
+          "cardinality": "MANY",
+          "displayName": "responses",
+          "linkTypeRid": "ri.FormResponse.form-response-submitted-against.FormDefinition",
           "objectTypeApiName": "FormDefinition",
           "status": "ACTIVE"
         },
         {
-          "apiName": "envelope",
-          "cardinality": "MANY",
-          "displayName": "envelope",
-          "linkTypeRid": "ri.FormResponse.response-carries-envelope.WireEnvelope",
+          "apiName": "sourceEnvelope",
+          "cardinality": "ONE",
+          "displayName": "sourceEnvelope",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WireEnvelope.wire-envelope-carries-response.FormResponse",
           "objectTypeApiName": "WireEnvelope",
           "status": "ACTIVE"
         }
@@ -1316,7 +1552,7 @@
         "aliases": [],
         "apiName": "FormResponse",
         "datasources": [],
-        "description": "A submitted response record produced by forms.responses, containing field values and validation outcomes.",
+        "description": "A captured respondent submission against a published FormDefinition.",
         "displayName": "Form Response",
         "icon": {
           "color": "#2D72D2",
@@ -1326,6 +1562,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FormResponse.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1386,24 +1634,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValid": {
+          "isRehydrated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsValid",
-            "rid": "ri.FormResponse.isValid",
+            "displayName": "IsRehydrated",
+            "rid": "ri.FormResponse.isRehydrated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "responsePayload": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResponsePayload",
-            "rid": "ri.FormResponse.responsePayload",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FormResponse.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "payloadJson": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PayloadJson",
+            "rid": "ri.FormResponse.payloadJson",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FormResponse.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "respondentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RespondentId",
+            "rid": "ri.FormResponse.respondentId",
             "status": {
               "type": "active"
             },
@@ -1446,12 +1730,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "validationErrors": {
+          "validationPassed": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ValidationErrors",
-            "rid": "ri.FormResponse.validationErrors",
+            "displayName": "ValidationPassed",
+            "rid": "ri.FormResponse.validationPassed",
             "status": {
               "type": "active"
             },
@@ -1468,7 +1752,7 @@
     "SchemaVersion": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1477,11 +1761,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "trackedForm",
+          "apiName": "pinnedDefinitions",
           "cardinality": "ONE",
-          "displayName": "trackedForm",
+          "displayName": "pinnedDefinitions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FormDefinition.form-tracks-schema-version.SchemaVersion",
+          "linkTypeRid": "ri.FormDefinition.form-definition-pinned-to-version.SchemaVersion",
           "objectTypeApiName": "FormDefinition",
           "status": "ACTIVE"
         }
@@ -1490,7 +1774,7 @@
         "aliases": [],
         "apiName": "SchemaVersion",
         "datasources": [],
-        "description": "A versioned snapshot of the form schema, tracked via schema.edn and used to detect drift between wire payloads and current field definitions.",
+        "description": "An immutable snapshot of the form schema at a point in time, used for version pinning and drift detection.",
         "displayName": "Schema Version",
         "icon": {
           "color": "#2D72D2",
@@ -1500,12 +1784,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "commitSha": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CommitSha",
-            "rid": "ri.SchemaVersion.commitSha",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SchemaVersion.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1560,6 +1844,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fieldCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FieldCount",
+            "rid": "ri.SchemaVersion.fieldCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1572,12 +1868,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "schemaEdn": {
+          "isCurrent": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCurrent",
+            "rid": "ri.SchemaVersion.isCurrent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SchemaEdn",
-            "rid": "ri.SchemaVersion.schemaEdn",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SchemaVersion.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SchemaVersion.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemaDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemaDigest",
+            "rid": "ri.SchemaVersion.schemaDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "snapshotAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SnapshotAt",
+            "rid": "ri.SchemaVersion.snapshotAt",
             "status": {
               "type": "active"
             },
@@ -1608,12 +1952,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "versionNumber": {
+          "versionLabel": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "VersionNumber",
-            "rid": "ri.SchemaVersion.versionNumber",
+            "displayName": "VersionLabel",
+            "rid": "ri.SchemaVersion.versionLabel",
             "status": {
               "type": "active"
             },
@@ -1630,7 +1974,7 @@
     "ValidationRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1639,11 +1983,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentField",
+          "apiName": "governedField",
           "cardinality": "ONE",
-          "displayName": "parentField",
+          "displayName": "governedField",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FormField.field-has-validation.ValidationRule",
+          "linkTypeRid": "ri.FormField.form-field-carries-rules.ValidationRule",
           "objectTypeApiName": "FormField",
           "status": "ACTIVE"
         }
@@ -1652,7 +1996,7 @@
         "aliases": [],
         "apiName": "ValidationRule",
         "datasources": [],
-        "description": "A constraint applied to a form field during rehydration, checked by forms.validate after the payload is rehydrated from wire JSON.",
+        "description": "A constraint rule attached to a FormField, enforcing data quality at admission time.",
         "displayName": "Validation Rule",
         "icon": {
           "color": "#2D72D2",
@@ -1662,6 +2006,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ValidationRule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1698,18 +2054,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "errorMessage": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ErrorMessage",
-            "rid": "ri.ValidationRule.errorMessage",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1734,6 +2078,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.ValidationRule.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ValidationRule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ValidationRule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ruleExpression": {
             "dataType": {
               "type": "string"
@@ -1752,18 +2132,6 @@
             },
             "displayName": "RuleType",
             "rid": "ri.ValidationRule.ruleType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "severity": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Severity",
-            "rid": "ri.ValidationRule.severity",
             "status": {
               "type": "active"
             },
@@ -1804,7 +2172,7 @@
     "WireEnvelope": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1813,11 +2181,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceResponse",
-          "cardinality": "ONE",
-          "displayName": "sourceResponse",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FormResponse.response-carries-envelope.WireEnvelope",
+          "apiName": "carriedResponses",
+          "cardinality": "MANY",
+          "displayName": "carriedResponses",
+          "linkTypeRid": "ri.WireEnvelope.wire-envelope-carries-response.FormResponse",
           "objectTypeApiName": "FormResponse",
           "status": "ACTIVE"
         }
@@ -1826,7 +2193,7 @@
         "aliases": [],
         "apiName": "WireEnvelope",
         "datasources": [],
-        "description": "A transit-serialized form payload wrapped in the shared Kotoba office envelope with application/json content type and :forms/form resource kind.",
+        "description": "A Kotoba office envelope wrapping a form payload for transit, using application/json and :forms/form resource kind.",
         "displayName": "Wire Envelope",
         "icon": {
           "color": "#2D72D2",
@@ -1836,6 +2203,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WireEnvelope.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contentType": {
             "dataType": {
               "type": "string"
@@ -1884,6 +2263,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "envelopeKind": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EnvelopeKind",
+            "rid": "ri.WireEnvelope.envelopeKind",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1908,24 +2299,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRehydrated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsRehydrated",
-            "rid": "ri.WireEnvelope.isRehydrated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WireEnvelope.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadSize": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PayloadSize",
-            "rid": "ri.WireEnvelope.payloadSize",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WireEnvelope.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1944,12 +2335,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submittedAt": {
+          "sealedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SubmittedAt",
-            "rid": "ri.WireEnvelope.submittedAt",
+            "displayName": "SealedAt",
+            "rid": "ri.WireEnvelope.sealedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transitSha": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TransitSha",
+            "rid": "ri.WireEnvelope.transitSha",
             "status": {
               "type": "active"
             },
@@ -1986,54 +2389,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiFormsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiFormsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-forms-to-repository-anchor.FormDefinition",
+          "objectTypeApiName": "FormDefinition",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiFormsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiFormsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-forms-to-canonical-parent.FormDefinition",
+          "objectTypeApiName": "FormDefinition",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiForms",
-    "description": "Ontology for Kotoba form definitions, field schemas, validation rules, and wire-envelope submissions managed by the itonami-forms CLJC library.",
-    "displayName": "Itonami Form Registry",
+    "description": "Governed ontology for Kotoba S-form wire envelopes, form definitions, field schemas, validation rules, and response capture in the cloud-itonami forms pipeline.",
+    "displayName": "Itonami Forms Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-forms-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

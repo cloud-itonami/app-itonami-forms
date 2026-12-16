@@ -18,15 +18,18 @@ import type {
 
 export namespace FormField {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fieldLabel'
     | 'fieldName'
     | 'fieldType'
     | 'governanceStatus'
     | 'isRequired'
-    | 'label'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sortOrder'
     | 'updatedAt'
     | 'validationDigest';
@@ -37,6 +40,12 @@ export namespace FormField {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +73,12 @@ export namespace FormField {
     /**
      *   property status: active
      *
+     *   display name: 'FieldLabel'
+     */
+    readonly fieldLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'FieldName'
      */
     readonly fieldName: $PropType['string'] | undefined;
@@ -88,9 +103,15 @@ export namespace FormField {
     /**
      *   property status: active
      *
-     *   display name: 'Label'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly label: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface FormField extends $ObjectTypeDefinition {
     strictProps: FormField.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FormField';
-    description: 'A single field declaration within a form definition, carrying type, label, and validation constraints read by forms.validate.';
+    description: 'A single field within a FormDefinition, carrying type, label, and validation constraints.';
     displayName: 'Form Field';
     icon: {
       type: 'blueprint';
@@ -148,10 +169,10 @@ export interface FormField extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentForm: $ObjectMetadata.Link<FormDefinition, false>;
@@ -161,6 +182,12 @@ export interface FormField extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +215,12 @@ export interface FormField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FieldLabel'
+       */
+      fieldLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'FieldName'
        */
       fieldName: $PropertyDef<'string', 'nullable', 'single'>;
@@ -212,9 +245,15 @@ export interface FormField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Label'
+       *   display name: 'OntologyVerificationState'
        */
-      label: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

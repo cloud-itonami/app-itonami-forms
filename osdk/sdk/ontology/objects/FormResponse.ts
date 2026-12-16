@@ -18,24 +18,34 @@ import type {
 
 export namespace FormResponse {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
-    | 'responsePayload'
+    | 'isRehydrated'
+    | 'ontologyVerificationState'
+    | 'payloadJson'
+    | 'repositoryAnchorId'
+    | 'respondentId'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validationErrors';
+    | 'validationPassed';
 
   export interface Links {
-    readonly envelope: WireEnvelope.ObjectSet;
-    readonly sourceForm: $SingleLinkAccessor<FormDefinition>;
+    readonly responses: FormDefinition.ObjectSet;
+    readonly sourceEnvelope: $SingleLinkAccessor<WireEnvelope>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +79,33 @@ export namespace FormResponse {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'IsRehydrated'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly isRehydrated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResponsePayload'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly responsePayload: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PayloadJson'
+     */
+    readonly payloadJson: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RespondentId'
+     */
+    readonly respondentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +127,9 @@ export namespace FormResponse {
     /**
      *   property status: active
      *
-     *   display name: 'ValidationErrors'
+     *   display name: 'ValidationPassed'
      */
-    readonly validationErrors: $PropType['string'] | undefined;
+    readonly validationPassed: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +160,7 @@ export interface FormResponse extends $ObjectTypeDefinition {
     strictProps: FormResponse.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FormResponse';
-    description: 'A submitted response record produced by forms.responses, containing field values and validation outcomes.';
+    description: 'A captured respondent submission against a published FormDefinition.';
     displayName: 'Form Response';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,25 @@ export interface FormResponse extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      envelope: $ObjectMetadata.Link<WireEnvelope, true>;
-      sourceForm: $ObjectMetadata.Link<FormDefinition, false>;
+      responses: $ObjectMetadata.Link<FormDefinition, true>;
+      sourceEnvelope: $ObjectMetadata.Link<WireEnvelope, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,15 +221,33 @@ export interface FormResponse extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'IsRehydrated'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRehydrated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResponsePayload'
+       *   display name: 'OntologyVerificationState'
        */
-      responsePayload: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PayloadJson'
+       */
+      payloadJson: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RespondentId'
+       */
+      respondentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,9 +269,9 @@ export interface FormResponse extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidationErrors'
+       *   display name: 'ValidationPassed'
        */
-      validationErrors: $PropertyDef<'string', 'nullable', 'single'>;
+      validationPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.FormResponse';
     status: 'ACTIVE';

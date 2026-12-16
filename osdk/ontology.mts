@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-forms under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,23 @@ export const objFormDefinition = defineObject({
   apiName: "FormDefinition",
   displayName: "Form Definition",
   pluralDisplayName: "Form Definitions",
-  description: "A Kotoba form artifact containing field declarations, layout metadata, and the :forms/form resource kind used by the shared office envelope.",
+  description: "A versioned Kotoba S-form definition that describes the structure and intent of a form artifact.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    formSlug: str(),
-    displayName: str(),
+    formName: str(),
     resourceKind: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemaVersionId: str(),
+    isPublished: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,21 +154,24 @@ export const objFormField = defineObject({
   apiName: "FormField",
   displayName: "Form Field",
   pluralDisplayName: "Form Fields",
-  description: "A single field declaration within a form definition, carrying type, label, and validation constraints read by forms.validate.",
+  description: "A single field within a FormDefinition, carrying type, label, and validation constraints.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     fieldName: str(),
+    fieldLabel: str(),
     fieldType: str(),
-    label: str(),
     isRequired: bool(),
     sortOrder: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,7 +181,7 @@ export const objValidationRule = defineObject({
   apiName: "ValidationRule",
   displayName: "Validation Rule",
   pluralDisplayName: "Validation Rules",
-  description: "A constraint applied to a form field during rehydration, checked by forms.validate after the payload is rehydrated from wire JSON.",
+  description: "A constraint rule attached to a FormField, enforcing data quality at admission time.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -139,36 +189,14 @@ export const objValidationRule = defineObject({
     entityId: str(),
     ruleType: str(),
     ruleExpression: str(),
-    errorMessage: str(),
-    severity: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWireEnvelope = defineObject({
-  apiName: "WireEnvelope",
-  displayName: "Wire Envelope",
-  pluralDisplayName: "Wire Envelopes",
-  description: "A transit-serialized form payload wrapped in the shared Kotoba office envelope with application/json content type and :forms/form resource kind.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    contentType: str(),
-    resourceKind: str(),
-    payloadSize: int(),
-    submittedAt: ts(),
-    isRehydrated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,20 +206,24 @@ export const objFormResponse = defineObject({
   apiName: "FormResponse",
   displayName: "Form Response",
   pluralDisplayName: "Form Responses",
-  description: "A submitted response record produced by forms.responses, containing field values and validation outcomes.",
+  description: "A captured respondent submission against a published FormDefinition.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    responsePayload: str(),
-    isValid: bool(),
-    validationErrors: str(),
+    respondentId: str(),
+    payloadJson: str(),
+    isRehydrated: bool(),
     submittedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    validationPassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -201,26 +233,58 @@ export const objSchemaVersion = defineObject({
   apiName: "SchemaVersion",
   displayName: "Schema Version",
   pluralDisplayName: "Schema Versions",
-  description: "A versioned snapshot of the form schema, tracked via schema.edn and used to detect drift between wire payloads and current field definitions.",
+  description: "An immutable snapshot of the form schema at a point in time, used for version pinning and drift detection.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    versionNumber: int(),
-    schemaEdn: str(),
-    commitSha: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    versionLabel: str(),
+    schemaDigest: str(),
+    fieldCount: int(),
+    snapshotAt: ts(),
+    isCurrent: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkFormContainsField = defineLink({
-  apiName: "formContainsField",
+export const objWireEnvelope = defineObject({
+  apiName: "WireEnvelope",
+  displayName: "Wire Envelope",
+  pluralDisplayName: "Wire Envelopes",
+  description: "A Kotoba office envelope wrapping a form payload for transit, using application/json and :forms/form resource kind.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    envelopeKind: str(),
+    contentType: str(),
+    resourceKind: str(),
+    transitSha: str(),
+    sealedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkFormDefinitionHasFields = defineLink({
+  apiName: "formDefinitionHasFields",
   one: {
     object: objFormDefinition,
     metadata: {
@@ -242,8 +306,8 @@ export const linkFormContainsField = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFieldHasValidation = defineLink({
-  apiName: "fieldHasValidation",
+export const linkFormFieldCarriesRules = defineLink({
+  apiName: "formFieldCarriesRules",
   one: {
     object: objFormField,
     metadata: {
@@ -256,19 +320,42 @@ export const linkFieldHasValidation = defineLink({
   toMany: {
     object: objValidationRule,
     metadata: {
-      apiName: "parentField",
-      displayName: "parentField",
-      pluralDisplayName: "parentField",
+      apiName: "governedField",
+      displayName: "governedField",
+      pluralDisplayName: "governedField",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFormReceivesResponse = defineLink({
-  apiName: "formReceivesResponse",
+export const linkFormDefinitionPinnedToVersion = defineLink({
+  apiName: "formDefinitionPinnedToVersion",
   one: {
     object: objFormDefinition,
+    metadata: {
+      apiName: "pinnedVersions",
+      displayName: "pinnedVersions",
+      pluralDisplayName: "pinnedVersions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSchemaVersion,
+    metadata: {
+      apiName: "pinnedDefinitions",
+      displayName: "pinnedDefinitions",
+      pluralDisplayName: "pinnedDefinitions",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkFormResponseSubmittedAgainst = defineLink({
+  apiName: "formResponseSubmittedAgainst",
+  one: {
+    object: objFormResponse,
     metadata: {
       apiName: "responses",
       displayName: "responses",
@@ -277,74 +364,97 @@ export const linkFormReceivesResponse = defineLink({
     },
   },
   toMany: {
-    object: objFormResponse,
-    metadata: {
-      apiName: "sourceForm",
-      displayName: "sourceForm",
-      pluralDisplayName: "sourceForm",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkResponseCarriesEnvelope = defineLink({
-  apiName: "responseCarriesEnvelope",
-  one: {
-    object: objFormResponse,
-    metadata: {
-      apiName: "envelope",
-      displayName: "envelope",
-      pluralDisplayName: "envelope",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objWireEnvelope,
-    metadata: {
-      apiName: "sourceResponse",
-      displayName: "sourceResponse",
-      pluralDisplayName: "sourceResponse",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkFormTracksSchemaVersion = defineLink({
-  apiName: "formTracksSchemaVersion",
-  one: {
     object: objFormDefinition,
     metadata: {
-      apiName: "schemaVersions",
-      displayName: "schemaVersions",
-      pluralDisplayName: "schemaVersions",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSchemaVersion,
-    metadata: {
-      apiName: "trackedForm",
-      displayName: "trackedForm",
-      pluralDisplayName: "trackedForm",
+      apiName: "targetForm",
+      displayName: "targetForm",
+      pluralDisplayName: "targetForm",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkWireEnvelopeCarriesResponse = defineLink({
+  apiName: "wireEnvelopeCarriesResponse",
+  one: {
+    object: objWireEnvelope,
+    metadata: {
+      apiName: "carriedResponses",
+      displayName: "carriedResponses",
+      pluralDisplayName: "carriedResponses",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFormResponse,
+    metadata: {
+      apiName: "sourceEnvelope",
+      displayName: "sourceEnvelope",
+      pluralDisplayName: "sourceEnvelope",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiFormsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiFormsGovernedRecords",
+      displayName: "itonamiFormsGovernedRecords",
+      pluralDisplayName: "itonamiFormsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFormDefinition,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiFormsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiFormsDomainItems",
+      displayName: "itonamiFormsDomainItems",
+      pluralDisplayName: "itonamiFormsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFormDefinition,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionPublishFormDefinition = defineCreateObjectAction({
   objectType: objFormDefinition,
   apiName: "publish-form-definition",
   displayName: "Publish Form Definition",
-  description: "Sets isActive to true on a FormDefinition, making it available for submission through the wire envelope pipeline.",
+  description: "Marks a FormDefinition as published, making it available for response capture on the wire.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    formSlug: reqStr(),
-    displayName: reqStr(),
+    formName: reqStr(),
     resourceKind: reqStr(),
+    schemaVersionId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -357,13 +467,13 @@ export const actionAddValidationRule = defineCreateObjectAction({
   objectType: objValidationRule,
   apiName: "add-validation-rule",
   displayName: "Add Validation Rule",
-  description: "Creates a new ValidationRule linked to a FormField, enforcing constraints during rehydration by forms.validate.",
+  description: "Creates a new ValidationRule and links it to a FormField for enforcement.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     ruleType: reqStr(),
     ruleExpression: reqStr(),
-    errorMessage: reqStr(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -376,32 +486,13 @@ export const actionRecordFormResponse = defineCreateObjectAction({
   objectType: objFormResponse,
   apiName: "record-form-response",
   displayName: "Record Form Response",
-  description: "Captures a submitted response payload and its validation outcome, linking it to the originating FormDefinition.",
+  description: "Captures a respondent submission as a FormResponse linked to the target FormDefinition.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    responsePayload: reqStr(),
-    isValid: reqBool(),
-    validationErrors: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRehydrateWireEnvelope = defineCreateObjectAction({
-  objectType: objWireEnvelope,
-  apiName: "rehydrate-wire-envelope",
-  displayName: "Rehydrate Wire Envelope",
-  description: "Marks a WireEnvelope as rehydrated, converting the projected JSON payload back into a form map with keyword keys and :forms/fields intact.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    contentType: reqStr(),
-    resourceKind: reqStr(),
-    payloadSize: reqInt(),
+    respondentId: reqStr(),
+    payloadJson: reqStr(),
+    isRehydrated: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -414,13 +505,32 @@ export const actionSnapshotSchemaVersion = defineCreateObjectAction({
   objectType: objSchemaVersion,
   apiName: "snapshot-schema-version",
   displayName: "Snapshot Schema Version",
-  description: "Records the current schema.edn content and commit SHA as a new SchemaVersion linked to the active FormDefinition.",
+  description: "Freezes the current FormDefinition field set into an immutable SchemaVersion snapshot.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    versionNumber: reqInt(),
-    schemaEdn: reqStr(),
-    commitSha: reqStr(),
+    versionLabel: reqStr(),
+    schemaDigest: reqStr(),
+    fieldCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRehydrateWireEnvelope = defineCreateObjectAction({
+  objectType: objWireEnvelope,
+  apiName: "rehydrate-wire-envelope",
+  displayName: "Rehydrate Wire Envelope",
+  description: "Rehydrates a sealed WireEnvelope payload from transit wire form back into structured form data.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    envelopeKind: reqStr(),
+    contentType: reqStr(),
+    resourceKind: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

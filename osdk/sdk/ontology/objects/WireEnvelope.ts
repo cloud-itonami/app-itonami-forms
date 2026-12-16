@@ -17,24 +17,33 @@ import type {
 
 export namespace WireEnvelope {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'contentType'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'envelopeKind'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRehydrated'
-    | 'payloadSize'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resourceKind'
-    | 'submittedAt'
+    | 'sealedAt'
+    | 'transitSha'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceResponse: $SingleLinkAccessor<FormResponse>;
+    readonly carriedResponses: FormResponse.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +71,12 @@ export namespace WireEnvelope {
     /**
      *   property status: active
      *
+     *   display name: 'EnvelopeKind'
+     */
+    readonly envelopeKind: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,15 +89,15 @@ export namespace WireEnvelope {
     /**
      *   property status: active
      *
-     *   display name: 'IsRehydrated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRehydrated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadSize'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly payloadSize: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +107,15 @@ export namespace WireEnvelope {
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'SealedAt'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly sealedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransitSha'
+     */
+    readonly transitSha: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface WireEnvelope extends $ObjectTypeDefinition {
     strictProps: WireEnvelope.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WireEnvelope';
-    description: 'A transit-serialized form payload wrapped in the shared Kotoba office envelope with application/json content type and :forms/form resource kind.';
+    description: 'A Kotoba office envelope wrapping a form payload for transit, using application/json and :forms/form resource kind.';
     displayName: 'Wire Envelope';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface WireEnvelope extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceResponse: $ObjectMetadata.Link<FormResponse, false>;
+      carriedResponses: $ObjectMetadata.Link<FormResponse, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +212,12 @@ export interface WireEnvelope extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EnvelopeKind'
+       */
+      envelopeKind: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,15 +230,15 @@ export interface WireEnvelope extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRehydrated'
+       *   display name: 'OntologyVerificationState'
        */
-      isRehydrated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadSize'
+       *   display name: 'RepositoryAnchorId'
        */
-      payloadSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +248,15 @@ export interface WireEnvelope extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'SealedAt'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      sealedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransitSha'
+       */
+      transitSha: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

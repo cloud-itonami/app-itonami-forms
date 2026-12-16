@@ -17,28 +17,33 @@ import type {
 
 export namespace SchemaVersion {
   export type PropertyKeys =
-    | 'commitSha'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fieldCount'
     | 'governanceStatus'
-    | 'schemaEdn'
+    | 'isCurrent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'schemaDigest'
+    | 'snapshotAt'
     | 'updatedAt'
     | 'validationDigest'
-    | 'versionNumber';
+    | 'versionLabel';
 
   export interface Links {
-    readonly trackedForm: $SingleLinkAccessor<FormDefinition>;
+    readonly pinnedDefinitions: $SingleLinkAccessor<FormDefinition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommitSha'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commitSha: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,15 +71,45 @@ export namespace SchemaVersion {
     /**
      *   property status: active
      *
+     *   display name: 'FieldCount'
+     */
+    readonly fieldCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchemaEdn'
+     *   display name: 'IsCurrent'
      */
-    readonly schemaEdn: $PropType['string'] | undefined;
+    readonly isCurrent: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemaDigest'
+     */
+    readonly schemaDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapshotAt'
+     */
+    readonly snapshotAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -90,9 +125,9 @@ export namespace SchemaVersion {
     /**
      *   property status: active
      *
-     *   display name: 'VersionNumber'
+     *   display name: 'VersionLabel'
      */
-    readonly versionNumber: $PropType['integer'] | undefined;
+    readonly versionLabel: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -123,7 +158,7 @@ export interface SchemaVersion extends $ObjectTypeDefinition {
     strictProps: SchemaVersion.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SchemaVersion';
-    description: 'A versioned snapshot of the form schema, tracked via schema.edn and used to detect drift between wire payloads and current field definitions.';
+    description: 'An immutable snapshot of the form schema at a point in time, used for version pinning and drift detection.';
     displayName: 'Schema Version';
     icon: {
       type: 'blueprint';
@@ -132,13 +167,13 @@ export interface SchemaVersion extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedForm: $ObjectMetadata.Link<FormDefinition, false>;
+      pinnedDefinitions: $ObjectMetadata.Link<FormDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,9 +182,9 @@ export interface SchemaVersion extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CommitSha'
+       *   display name: 'CanonicalTargetId'
        */
-      commitSha: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,15 +212,45 @@ export interface SchemaVersion extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FieldCount'
+       */
+      fieldCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchemaEdn'
+       *   display name: 'IsCurrent'
        */
-      schemaEdn: $PropertyDef<'string', 'nullable', 'single'>;
+      isCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemaDigest'
+       */
+      schemaDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapshotAt'
+       */
+      snapshotAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,9 +266,9 @@ export interface SchemaVersion extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VersionNumber'
+       *   display name: 'VersionLabel'
        */
-      versionNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      versionLabel: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SchemaVersion';
     status: 'ACTIVE';

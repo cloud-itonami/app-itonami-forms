@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace addValidationRule {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,12 +35,6 @@ export namespace addValidationRule {
       nullable: false;
       type: 'string';
     };
-    errorMessage: {
-      displayName: 'ErrorMessage';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,6 +47,24 @@ export namespace addValidationRule {
       nullable: false;
       type: 'string';
     };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     ruleExpression: {
       displayName: 'RuleExpression';
       multiplicity: false;
@@ -57,12 +75,6 @@ export namespace addValidationRule {
       displayName: 'RuleType';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    severity: {
-      displayName: 'Severity';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +92,30 @@ export namespace addValidationRule {
   };
 
   /**
-   * Creates a new ValidationRule linked to a FormField, enforcing constraints during rehydration by forms.validate.
+   * Creates a new ValidationRule and links it to a FormField for enforcement.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly errorMessage: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly ruleExpression: ActionParam.PrimitiveType<'string'>;
 
     readonly ruleType: ActionParam.PrimitiveType<'string'>;
-
-    readonly severity?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace addValidationRule {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new ValidationRule linked to a FormField, enforcing constraints during rehydration by forms.validate.
+     * Creates a new ValidationRule and links it to a FormField for enforcement.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: addValidationRule.Params,
@@ -124,28 +140,30 @@ export namespace addValidationRule {
 }
 
 /**
- * Creates a new ValidationRule linked to a FormField, enforcing constraints during rehydration by forms.validate.
+ * Creates a new ValidationRule and links it to a FormField for enforcement.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} errorMessage
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} ruleExpression
  * @param {ActionParam.PrimitiveType<"string">} ruleType
- * @param {ActionParam.PrimitiveType<"string">} [severity]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface addValidationRule extends ActionDefinition<addValidationRule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'addValidationRule';
-    description: 'Creates a new ValidationRule linked to a FormField, enforcing constraints during rehydration by forms.validate.';
+    description: 'Creates a new ValidationRule and links it to a FormField for enforcement.';
     displayName: 'Add Validation Rule';
     modifiedEntities: {
       ValidationRule: {

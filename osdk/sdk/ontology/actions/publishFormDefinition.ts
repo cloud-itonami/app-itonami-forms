@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishFormDefinition {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    displayName: {
-      displayName: 'DisplayName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,8 +41,8 @@ export namespace publishFormDefinition {
       nullable: false;
       type: 'string';
     };
-    formSlug: {
-      displayName: 'FormSlug';
+    formName: {
+      displayName: 'FormName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,14 +53,32 @@ export namespace publishFormDefinition {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     resourceKind: {
       displayName: 'ResourceKind';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemaVersionId: {
+      displayName: 'SchemaVersionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,12 +98,12 @@ export namespace publishFormDefinition {
   };
 
   /**
-   * Sets isActive to true on a FormDefinition, making it available for submission through the wire envelope pipeline.
+   * Marks a FormDefinition as published, making it available for response capture on the wire.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly displayName: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -93,13 +111,19 @@ export namespace publishFormDefinition {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly formSlug: ActionParam.PrimitiveType<'string'>;
+    readonly formName: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly resourceKind: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemaVersionId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace publishFormDefinition {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isActive to true on a FormDefinition, making it available for submission through the wire envelope pipeline.
+     * Marks a FormDefinition as published, making it available for response capture on the wire.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishFormDefinition.Params,
@@ -124,28 +148,31 @@ export namespace publishFormDefinition {
 }
 
 /**
- * Sets isActive to true on a FormDefinition, making it available for submission through the wire envelope pipeline.
+ * Marks a FormDefinition as published, making it available for response capture on the wire.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} formSlug
+ * @param {ActionParam.PrimitiveType<"string">} formName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} resourceKind
+ * @param {ActionParam.PrimitiveType<"string">} schemaVersionId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishFormDefinition extends ActionDefinition<publishFormDefinition.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishFormDefinition';
-    description: 'Sets isActive to true on a FormDefinition, making it available for submission through the wire envelope pipeline.';
+    description: 'Marks a FormDefinition as published, making it available for response capture on the wire.';
     displayName: 'Publish Form Definition';
     modifiedEntities: {
       FormDefinition: {
